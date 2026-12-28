@@ -7,8 +7,7 @@
 A small, self-hosting scripting and systems language for Linux `x86_64` with zero `libc` dependencies.
 
 - **23 KB bootstrap interpreter** (`bin/rill`, 23,688 B): pure Linux `x86_64` GNU assembly (`src/*.s`), direct `syscall` interface, static `-nostdlib` ELF.
-- **Self-hosting native compiler** (`compiler.rill`): compiles `.rill` to `x86_64` assembly and links standalone zero-libc ELF binaries via `as` + `ld`.
-- **Bit-identical triple bootstrap**: `rillc_v1`, `rillc_v2`, and `rillc_v3` converge to the exact same 216,704-byte static ELF (`sha256: bfd46bf1...`).
+- **Self-hosting native compiler** (`compiler.rill`): compiles `.rill` to standalone zero-libc `x86_64` ELF binaries via `as` + `ld`, verified by a bit-identical triple-stage bootstrap.
 - **Safe commands & pipelines**: `$ cmd $var | cmd2` runs via direct `fork` + `pipe` + `execve` (never `/bin/sh -c`) with fail-fast exit checks.
 
 ![Rill Syntax Preview](assets/syntax-preview.svg)
@@ -36,16 +35,21 @@ Median of 3 runs on Linux `x86_64` (`scripts/eval_bench.py`); per-process Peak R
 ./scripts/build.sh                                # build 23 KB bin/rill
 ./bin/rill check examples/factorial_list.rill     # static check (no execution)
 ./bin/rill run examples/hello_pipe.rill           # run with interpreter
+./bin/rill run compiler.rill examples/fib35.rill /tmp/fib35 && /tmp/fib35
+```
 
-# Triple-stage self-hosting bootstrap
+<details>
+<summary>Verify self-hosting bootstrap (triple-stage fixed-point)</summary>
+
+```bash
 ./bin/rill run compiler.rill compiler.rill bin/rillc_v1
 ./bin/rillc_v1 compiler.rill bin/rillc_v2
 ./bin/rillc_v2 compiler.rill bin/rillc_v3
-sha256sum bin/rillc_v1 bin/rillc_v2 bin/rillc_v3  # bfd46bf1... (identical)
-
-# Compile any .rill program to a standalone static ELF
-./bin/rillc_v2 examples/fib35.rill /tmp/fib35 && /tmp/fib35
+sha256sum bin/rillc_v1 bin/rillc_v2 bin/rillc_v3
+# bfd46bf13f845e979273fa7183f70deb4907ff0a7da6e57b5e52962dff352c35  (all 3 identical)
 ```
+
+</details>
 
 ## Notes & Editor Support
 
