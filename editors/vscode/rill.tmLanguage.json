@@ -1,0 +1,164 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Rill",
+  "scopeName": "source.rill",
+  "fileTypes": [
+    "rill"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#shell-command"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#function-declaration"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.rill",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "shell-command": {
+      "patterns": [
+        {
+          "name": "meta.embedded.line.shell.rill",
+          "begin": "^\\s*(\\$)(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.shell.rill"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#strings"
+            },
+            {
+              "name": "variable.other.interpolation.rill",
+              "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+            },
+            {
+              "name": "keyword.operator.pipe.rill",
+              "match": "\\|"
+            },
+            {
+              "name": "comment.line.number-sign.rill",
+              "match": "#.*$"
+            }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.rill",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.rill",
+              "match": "\\\\[nt\"\\\\]"
+            }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.rill",
+          "match": "\\b(if|else|while|return)\\b"
+        },
+        {
+          "name": "storage.type.rill",
+          "match": "\\b(let|fn)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.rill",
+          "match": "\\b(print|len|read_file|write_file|byte_at|chr|to_str|slice|list_push|list_set|argv)\\b"
+        }
+      ]
+    },
+    "function-declaration": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "storage.type.rill"
+            },
+            "2": {
+              "name": "entity.name.function.rill"
+            }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.call.rill"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.integer.rill",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.rill",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.rill",
+          "match": "(\\+|-|\\*|/|%)"
+        },
+        {
+          "name": "keyword.operator.assignment.rill",
+          "match": "="
+        }
+      ]
+    }
+  }
+}
