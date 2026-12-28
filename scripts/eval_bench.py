@@ -484,7 +484,7 @@ def run_dev() -> int:
     out_dir = REPO_ROOT / "artifacts" / "bench"
     out_dir.mkdir(parents=True, exist_ok=True)
     summary_path = out_dir / "eval_summary.json"
-    eyecheck_path = out_dir / "eyecheck_sample.txt"
+    report_path = out_dir / "bench_report.txt"
     summary_path.write_text(json.dumps(summary_payload, indent=2) + "\n", encoding="utf-8")
 
     lines = [
@@ -534,7 +534,7 @@ def run_dev() -> int:
         for err in errors:
             lines.append(f"  - {err}")
     lines.append("")
-    eyecheck_path.write_text("\n".join(lines), encoding="utf-8")
+    report_path.write_text("\n".join(lines), encoding="utf-8")
 
     stdout_payload = {
         "passed": passed,
@@ -550,14 +550,14 @@ def run_dev() -> int:
     artifacts_ok = (
         summary_path.is_file()
         and summary_path.stat().st_size > 0
-        and eyecheck_path.is_file()
-        and eyecheck_path.stat().st_size > 0
+        and report_path.is_file()
+        and report_path.stat().st_size > 0
     )
     return 0 if (passed and artifacts_ok) else 1
 
 
 def run_holdout() -> int:
-    holdout_dir = Path(os.environ.get("RSI_HOLDOUT_DIR", "/tmp/rsi-rill-holdout"))
+    holdout_dir = Path(os.environ.get("RILL_HOLDOUT_DIR", "/tmp/rill-holdout"))
     invariants_ok = True
 
     try:

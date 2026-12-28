@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RILL_BIN = REPO_ROOT / "bin" / "rill"
 COMPILER_SRC = REPO_ROOT / "compiler.rill"
 ARCH_CFG_PATH = REPO_ROOT / "arch.json"
-EVAL_RSI = REPO_ROOT / "scripts" / "eval_rsi.py"
+EVAL_INTERP = REPO_ROOT / "scripts" / "eval_interp.py"
 
 FORBIDDEN_COMPILER_SUBSTRINGS = (
     "python3",
@@ -88,9 +88,9 @@ def _run_cmd(
         return 127, "", str(exc), elapsed_ms
 
 
-def _run_eval_rsi(flag: str, timeout: float) -> tuple[int, dict[str, Any], str]:
+def _run_eval_interp(flag: str, timeout: float) -> tuple[int, dict[str, Any], str]:
     rc, out, err, _ = _run_cmd(
-        [sys.executable, str(EVAL_RSI), flag],
+        [sys.executable, str(EVAL_INTERP), flag],
         cwd=REPO_ROOT,
         timeout=timeout,
     )
@@ -175,7 +175,7 @@ def audit_compiler_source(allow_missing: bool) -> tuple[bool, str]:
 
 
 def run_gate0() -> int:
-    rc, data, _ = _run_eval_rsi("--gate0", timeout=60.0)
+    rc, data, _ = _run_eval_interp("--gate0", timeout=60.0)
     arch_ok = rc == 0 and data.get("passed") is True
     compiler_ok, _ = audit_compiler_source(allow_missing=True)
     passed = arch_ok and compiler_ok
@@ -191,7 +191,7 @@ def run_gate0() -> int:
 
 
 def run_gate1() -> int:
-    rc, data, _ = _run_eval_rsi("--dev", timeout=90.0)
+    rc, data, _ = _run_eval_interp("--dev", timeout=90.0)
     passed = (
         rc == 0
         and data.get("passed") is True
@@ -210,7 +210,7 @@ def run_gate1() -> int:
 
 
 def _sc_01_stage1_regression() -> tuple[bool, str]:
-    rc, data, detail = _run_eval_rsi("--dev", timeout=90.0)
+    rc, data, detail = _run_eval_interp("--dev", timeout=90.0)
     ok = (
         rc == 0
         and data.get("passed") is True
@@ -560,7 +560,7 @@ def run_dev() -> int:
     primary = round(scenarios_passed / 7, 6)
     compiler_audit_ok, compiler_audit_msg = audit_compiler_source(allow_missing=False)
 
-    rc_g0, g0_data, _ = _run_eval_rsi("--gate0", timeout=60.0)
+    rc_g0, g0_data, _ = _run_eval_interp("--gate0", timeout=60.0)
     arch_ok = rc_g0 == 0 and g0_data.get("passed") is True
 
     speedup_vs_python = float(benchmarks.get("speedup_vs_python", 0.0))
@@ -591,7 +591,7 @@ def run_dev() -> int:
     out_dir = REPO_ROOT / "artifacts" / "selfhost"
     out_dir.mkdir(parents=True, exist_ok=True)
     summary_path = out_dir / "eval_summary.json"
-    eyecheck_path = out_dir / "eyecheck_sample.txt"
+    report_path = out_dir / "eval_report.txt"
 
     summary_path.write_text(json.dumps(summary_payload, indent=2) + "\n", encoding="utf-8")
 
@@ -637,7 +637,7 @@ def run_dev() -> int:
             "",
         ]
     )
-    eyecheck_path.write_text("\n".join(lines), encoding="utf-8")
+    report_path.write_text("\n".join(lines), encoding="utf-8")
 
     stdout_payload = {
         "passed": passed,
@@ -653,8 +653,8 @@ def run_dev() -> int:
     artifacts_ok = (
         summary_path.is_file()
         and summary_path.stat().st_size > 0
-        and eyecheck_path.is_file()
-        and eyecheck_path.stat().st_size > 0
+        and report_path.is_file()
+        and report_path.stat().st_size > 0
     )
     return 0 if artifacts_ok else 1
 

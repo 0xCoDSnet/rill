@@ -509,13 +509,13 @@ def run_suite(mode: str) -> int:
     out_dir = REPO_ROOT / "artifacts" / ("dev" if mode == "dev" else "gate1")
     out_dir.mkdir(parents=True, exist_ok=True)
     summary_path = out_dir / "eval_summary.json"
-    eyecheck_path = out_dir / "eyecheck_sample.txt"
+    report_path = out_dir / "eval_report.txt"
 
     summary_path.write_text(json.dumps(summary_payload, indent=2) + "\n", encoding="utf-8")
 
     readelf_d, ldd_out = _collect_elf_diagnostics()
     lines = [
-        f"Rill RSI Eval ({mode})",
+        f"Rill Interpreter Eval ({mode})",
         f"Binary: {RILL_BIN} ({binary_bytes} bytes)",
         f"Arch Gate 0: {'PASS' if arch_ok else 'FAIL'}",
         f"Scenarios: {scenarios_passed}/{denom} (primary={primary})",
@@ -541,7 +541,7 @@ def run_suite(mode: str) -> int:
             "",
         ]
     )
-    eyecheck_path.write_text("\n".join(lines), encoding="utf-8")
+    report_path.write_text("\n".join(lines), encoding="utf-8")
 
     stdout_payload = {
         "passed": passed,
@@ -557,14 +557,14 @@ def run_suite(mode: str) -> int:
     artifacts_ok = (
         summary_path.is_file()
         and summary_path.stat().st_size > 0
-        and eyecheck_path.is_file()
-        and eyecheck_path.stat().st_size > 0
+        and report_path.is_file()
+        and report_path.stat().st_size > 0
     )
     return 0 if artifacts_ok else 1
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Frozen RSI eval harness for Rill")
+    parser = argparse.ArgumentParser(description="Interpreter test harness for Rill")
     grp = parser.add_mutually_exclusive_group(required=True)
     grp.add_argument("--gate0", action="store_true", help="Run architecture Gate 0 only")
     grp.add_argument("--gate1", action="store_true", help="Run fast subset + negative controls")
