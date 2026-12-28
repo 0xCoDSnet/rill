@@ -1,0 +1,30 @@
+# 02_sieve: Sieve of Eratosthenes counting primes up to 200000
+let limit = 200000
+let is_comp = []
+let i = 0
+while i <= limit {
+    list_push(is_comp, 0)
+    i = i + 1
+}
+
+let p = 2
+while p * p <= limit {
+    if is_comp[p] == 0 {
+        let m = p * p
+        while m <= limit {
+            list_set(is_comp, m, 1)
+            m = m + p
+        }
+    }
+    p = p + 1
+}
+
+let count = 0
+i = 2
+while i <= limit {
+    if is_comp[i] == 0 {
+        count = count + 1
+    }
+    i = i + 1
+}
+print(count)

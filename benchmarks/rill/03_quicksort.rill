@@ -1,0 +1,51 @@
+# 03_quicksort: Recursive quicksort on 20000 LCG integers
+fn qsort(a, lo, hi) {
+    if lo >= hi {
+        return 0
+    }
+    let pivot = a[(lo + hi) / 2]
+    let i = lo
+    let j = hi
+    while i <= j {
+        while a[i] < pivot {
+            i = i + 1
+        }
+        while a[j] > pivot {
+            j = j - 1
+        }
+        if i <= j {
+            let tmp = a[i]
+            list_set(a, i, a[j])
+            list_set(a, j, tmp)
+            i = i + 1
+            j = j - 1
+        }
+    }
+    if lo < j {
+        qsort(a, lo, j)
+    }
+    if i < hi {
+        qsort(a, i, hi)
+    }
+    return 0
+}
+
+let n = 20000
+let a = []
+let x = 12345
+let i = 0
+while i < n {
+    x = (x * 1103515245 + 12345) % 2147483648
+    list_push(a, x)
+    i = i + 1
+}
+
+qsort(a, 0, n - 1)
+
+let checksum = 0
+i = 0
+while i < n {
+    checksum = (checksum + a[i] * (i + 1)) % 1000000007
+    i = i + 1
+}
+print(checksum)

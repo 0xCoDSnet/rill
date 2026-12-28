@@ -1,0 +1,20 @@
+# 00_micro_collatz: Longest Collatz sequence length for 1..2000
+let max_len = 0
+let n = 1
+while n <= 2000 {
+    let x = n
+    let steps = 1
+    while x != 1 {
+        if x % 2 == 0 {
+            x = x / 2
+        } else {
+            x = 3 * x + 1
+        }
+        steps = steps + 1
+    }
+    if steps > max_len {
+        max_len = steps
+    }
+    n = n + 1
+}
+print(max_len)

@@ -1,0 +1,26 @@
+# 04_knapsack_dp: 0/1 Knapsack DP (160 items, capacity 1000)
+let n_items = 160
+let cap = 1000
+let dp = []
+let c = 0
+while c <= cap {
+    list_push(dp, 0)
+    c = c + 1
+}
+
+let i = 0
+while i < n_items {
+    let w = (i * 17 + 7) % 40 + 5
+    let v = (i * 31 + 13) % 100 + 10
+    c = cap
+    while c >= w {
+        let cand = dp[c - w] + v
+        if cand > dp[c] {
+            list_set(dp, c, cand)
+        }
+        c = c - 1
+    }
+    i = i + 1
+}
+
+print(dp[cap])
