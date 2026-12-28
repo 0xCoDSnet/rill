@@ -8,11 +8,7 @@
 
 # Rill
 
-A small, self-hosting scripting and systems language for Linux `x86_64` with zero `libc` dependencies.
-
-- **23 KB bootstrap interpreter** (`bin/rill`, 23,688 B): pure Linux `x86_64` GNU assembly (`src/*.s`), direct `syscall` interface, static `-nostdlib` ELF.
-- **Self-hosting native compiler** (`compiler.rill`): compiles `.rill` to standalone zero-libc `x86_64` ELF binaries via `as` + `ld`, verified by a bit-identical triple-stage bootstrap.
-- **Safe commands & pipelines**: `$ cmd $var | cmd2` runs via direct `fork` + `pipe` + `execve` (never `/bin/sh -c`) with fail-fast exit checks.
+A small scripting language for Linux `x86_64` that mixes clean Python-like syntax with safe Bash-style pipelines (`$ cmd $var | cmd2`, executed directly without `/bin/sh -c`). Scripts run immediately or compile to tiny, standalone native binaries with zero `libc` dependencies.
 
 ![Rill Syntax Preview](assets/syntax-preview.svg)
 
@@ -43,7 +39,10 @@ Median of 3 runs on Linux `x86_64` (`scripts/eval_bench.py`); per-process Peak R
 ```
 
 <details>
-<summary>Verify self-hosting bootstrap (triple-stage fixed-point)</summary>
+<summary>Under the hood: 23 KB assembly bootstrap & self-hosting</summary>
+
+- **23 KB bootstrap interpreter** (`bin/rill`, 23,688 B): pure Linux `x86_64` GNU assembly (`src/*.s`), direct `syscall` interface, static `-nostdlib` ELF.
+- **Self-hosting native compiler** (`compiler.rill`): compiles `.rill` to standalone zero-libc `x86_64` ELF binaries via `as` + `ld`, verified by a bit-identical triple-stage bootstrap:
 
 ```bash
 ./bin/rill run compiler.rill compiler.rill bin/rillc_v1
