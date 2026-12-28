@@ -25,7 +25,7 @@ Median of 3 runs on Linux `x86_64` (`scripts/eval_bench.py`); per-process Peak R
 | **`04_knapsack_dp`** | **`0.9 ms` / `392 KiB`** | `1.5 ms` / `1,764 KiB` | `1.1 ms` / `1,764 KiB` | `2.3 ms` / `4,104 KiB` | `37.6 ms` / `10,072 KiB` | `998.1 ms` / `3,728 KiB` |
 | **`05_collatz_max`** | **`32.2 ms` / `392 KiB`** | `54.0 ms` / `1,828 KiB` | `18.7 ms` / `1,760 KiB` | `20.6 ms` / `3,864 KiB` | `1,174.2 ms` / `10,008 KiB` | `>2s` |
 
-- **Summary (geomean across all 5 tasks)**: **`1.32x`** faster than `gcc -O0` (`1.53x` on 3 unseen holdout tasks), **`26.3x`** faster than Python 3, **`0.71x`** of `gcc -O2` (progressed from `0.48x -> 0.74x -> 1.05x -> 1.32x` vs `gcc -O0`).
+- **Summary (geomean across all 5 tasks)**: **`1.32x`** faster than `gcc -O0` (`1.53x` on 3 unseen holdout tasks), **`26.3x`** faster than Python 3, **`0.71x`** of `gcc -O2`.
 - **Binary sizes**: compiled Rill benchmarks are **`10.7–11.4 KB`** (vs `12.6–13.4 KB` for C/C++), `bin/rill` is **`23.1 KB`**, `bin/rillc_v2` is **`211.6 KB`**.
 
 ## Quick Start
