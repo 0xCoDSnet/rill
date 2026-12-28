@@ -2,6 +2,10 @@
   <img src="assets/banner.jpg" alt="Rill — x86_64 · zero-libc · self-hosting" width="100%" />
 </p>
 
+<p align="center">
+  <b>English</b> · <a href="README.ru.md">Русский</a>
+</p>
+
 # Rill
 
 A small, self-hosting scripting and systems language for Linux `x86_64` with zero `libc` dependencies.
