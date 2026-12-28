@@ -1,0 +1,6 @@
+# Safe command interpolation (no shell injection) and multi-stage pipeline
+let payload = "hello; echo SHOULD_NOT_RUN"
+$ printf "%s\n" $payload
+
+let lines = "alpha\nbeta\ngamma\n"
+$ printf "%s" $lines | grep beta | tr a-z A-Z

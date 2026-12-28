@@ -1,0 +1,14 @@
+# Recursive factorial, lists, indexing, and while loop
+fn fact(n) {
+    if n <= 1 {
+        return 1
+    }
+    return n * fact(n - 1)
+}
+
+let nums = [1, 3, 5, 6]
+let i = 0
+while i < len(nums) {
+    print(fact(nums[i]))
+    i = i + 1
+}

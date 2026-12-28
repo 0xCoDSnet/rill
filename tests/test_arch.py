@@ -86,9 +86,11 @@ def test_binary_is_static_x86_64_elf() -> None:
     binary = REPO_ROOT / cfg["binary_path"]
     assert binary.is_file(), f"missing binary: {binary}"
     assert os.access(binary, os.X_OK), f"binary not executable: {binary}"
+    c_env = {**os.environ, "LC_ALL": "C", "LANG": "C"}
 
     hdr = subprocess.run(
         ["readelf", "-h", str(binary)],
+        env=c_env,
         capture_output=True,
         text=True,
         check=True,
@@ -99,6 +101,7 @@ def test_binary_is_static_x86_64_elf() -> None:
 
     dyn = subprocess.run(
         ["readelf", "-d", str(binary)],
+        env=c_env,
         capture_output=True,
         text=True,
         check=True,
@@ -108,6 +111,7 @@ def test_binary_is_static_x86_64_elf() -> None:
 
     ldd = subprocess.run(
         ["ldd", str(binary)],
+        env=c_env,
         capture_output=True,
         text=True,
         check=False,
@@ -120,6 +124,7 @@ def test_binary_is_static_x86_64_elf() -> None:
 
     syms_res = subprocess.run(
         ["readelf", "-sW", str(binary)],
+        env=c_env,
         capture_output=True,
         text=True,
         check=True,
@@ -127,6 +132,7 @@ def test_binary_is_static_x86_64_elf() -> None:
     )
     nm_res = subprocess.run(
         ["nm", str(binary)],
+        env=c_env,
         capture_output=True,
         text=True,
         check=False,
